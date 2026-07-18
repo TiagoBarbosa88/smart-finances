@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Smart Finances — monorepo frontend/ (Angular 19) + backend/java-api (Spring Boot/MySQL) + backend/whatsapp-adapter (Node).
+  UI em português; código em inglês. Path aliases: @core, @shared, @features, @layout (sob frontend/).
+  Validação: npm run build, docker compose, npm run validate:planilha.
+  Receita: apenas Salário, Décimo Terceiro, Férias, Bônus, Renda Extra (Outros = despesa).
+  Orquestração da migração: tasks/orchestrator.md
+  Commits só quando o usuário pedir. Ver AGENTS.md e docs/OPENSPEC-WORKFLOW.md.
+
+rules:
+  proposal:
+    - Incluir seção Non-goals quando aplicável
+    - Citar arquivos permitidos e fora de escopo
+  tasks:
+    - Cada task com critério verificável (comando npm ou valor esperado)
+    - Máximo ~15 tasks por change

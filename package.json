@@ -1,0 +1,21 @@
+{
+  "name": "smart-finances-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Smart Finances — Angular frontend + Java API + WhatsApp adapter",
+  "scripts": {
+    "env:sync": "node scripts/sync-environment.mjs",
+    "postinstall": "node scripts/sync-environment.mjs",
+    "frontend:install": "npm --prefix frontend install",
+    "dev": "npm run env:sync && npm --prefix frontend start",
+    "start": "npm run dev",
+    "build": "npm run env:sync && npm --prefix frontend run build",
+    "build:vercel": "npm run env:sync && npm --prefix frontend run build:vercel",
+    "test": "npm --prefix frontend test",
+    "validate:planilha": "npm --prefix frontend run validate:planilha --if-present || node scripts/validate-planilha-2026.mjs",
+    "validate:whatsapp": "node scripts/validate-whatsapp-env.mjs",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f java-api mysql whatsapp-adapter"
+  }
+}
