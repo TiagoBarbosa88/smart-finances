@@ -1,0 +1,73 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: sf-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-smart_finances}
+      MYSQL_USER: ${MYSQL_USER:-smart}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-smart}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - sf_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  java-api:
+    build:
+      context: ./backend/java-api
+    container_name: sf-java-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-smart_finances}
+      MYSQL_USER: ${MYSQL_USER:-smart}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-smart}
+      JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret-change-me-32chars}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-local-dev-service-token}
+      APP_CORS_ORIGINS: ${APP_CORS_ORIGINS:-http://localhost:4200}
+      OAUTH_SUCCESS_REDIRECT: ${OAUTH_SUCCESS_REDIRECT:-http://localhost:4200/oauth/callback}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  whatsapp-adapter:
+    build:
+      context: ./backend/whatsapp-adapter
+    container_name: sf-whatsapp-adapter
+    restart: unless-stopped
+    depends_on:
+      java-api:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      JAVA_API_BASE_URL: http://java-api:8080/api/v1
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-local-dev-service-token}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      WHISPER_MODEL: ${WHISPER_MODEL:-whisper-1}
+      EVOLUTION_API_URL: ${EVOLUTION_API_URL:-}
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:-}
+      EVOLUTION_INSTANCE_NAME: ${EVOLUTION_INSTANCE_NAME:-smart-finances}
+      WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET:-}
+    ports:
+      - "3001:3001"
+
+volumes:
+  sf_mysql_data:
