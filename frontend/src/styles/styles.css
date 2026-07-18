@@ -1,0 +1,551 @@
+@import "tailwindcss" source(none);
+@source "../app/**/*.{html,ts,css}";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.18 0.015 260);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.22 0.018 260);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.22 0.018 260);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.78 0.17 160);
+  --primary-foreground: oklch(0.18 0.04 165);
+  --secondary: oklch(0.28 0.02 260);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.26 0.018 260);
+  --muted-foreground: oklch(0.68 0.02 255);
+  --accent: oklch(0.32 0.04 260);
+  --accent-foreground: oklch(0.97 0.005 250);
+  --destructive: oklch(0.68 0.21 22);
+  --destructive-foreground: oklch(0.98 0.01 20);
+  --success: oklch(0.78 0.17 160);
+  --success-foreground: oklch(0.18 0.04 165);
+  --action: oklch(0.48 0.14 160);
+  --action-hover: oklch(0.55 0.15 160);
+  --action-foreground: oklch(0.98 0.01 160);
+  --warning: oklch(0.82 0.14 85);
+  --warning-foreground: oklch(0.22 0.04 85);
+  --border: oklch(0.32 0.02 260);
+  --input: oklch(0.32 0.02 260);
+  --ring: oklch(0.78 0.17 160);
+  --chart-1: oklch(0.78 0.17 160);
+  --chart-2: oklch(0.62 0.14 250);
+  --chart-3: oklch(0.72 0.12 55);
+  --chart-4: oklch(0.68 0.18 310);
+  --chart-5: oklch(0.65 0.2 25);
+  --sidebar: oklch(0.16 0.015 260);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(0.28 0.02 260);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  input[type='button']:not(:disabled),
+  input[type='submit']:not(:disabled),
+  input[type='reset']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled) {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      filter 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  button:not(:disabled):hover {
+    box-shadow: 0 1px 4px color-mix(in oklab, black 28%, transparent);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .text-mono {
+    font-family: var(--font-mono);
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-card/80 p-6 shadow-sm backdrop-blur-sm;
+  }
+
+  .ajustes-top-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .ajustes-top-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 24px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  .scroll-elegant {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+  }
+
+  .scroll-elegant::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scroll-elegant::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-elegant::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+    border-radius: 9999px;
+  }
+
+  .scroll-elegant::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+  }
+
+  /* Sidebar expand — CSS puro (Tailwind group/sidebar falha no build prod v4) */
+  @media (min-width: 768px) {
+    .finance-sidebar {
+      width: 4.5rem;
+      transition: width 300ms ease-out;
+    }
+
+    .finance-sidebar:hover {
+      width: 15rem;
+    }
+
+    .finance-sidebar:hover .finance-sidebar-reveal {
+      opacity: 1;
+    }
+
+    .finance-sidebar:hover .finance-sidebar-reveal-flex {
+      display: flex;
+    }
+  }
+
+  .finance-sidebar-reveal {
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+
+  .finance-sidebar-reveal-flex {
+    display: none;
+  }
+
+  /* Links da sidebar — CSS puro (hover Tailwind falha no build prod v4) */
+  .finance-sidebar-link {
+    position: relative;
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .finance-sidebar-link:hover {
+    background: color-mix(in oklab, var(--accent) 65%, transparent);
+    color: var(--foreground);
+    box-shadow: 0 1px 4px color-mix(in oklab, black 24%, transparent);
+  }
+
+  .finance-sidebar-link--active {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+
+  .finance-sidebar-link--active:hover {
+    background: color-mix(in oklab, var(--accent) 85%, var(--primary) 8%);
+    color: var(--foreground);
+  }
+
+  .finance-sidebar-signout {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .finance-sidebar-signout:hover {
+    background: color-mix(in oklab, var(--destructive) 14%, transparent);
+    color: var(--destructive);
+    box-shadow: 0 1px 4px color-mix(in oklab, black 22%, transparent);
+  }
+
+  .finance-mobile-nav-link {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-block: 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .finance-mobile-nav-link:hover {
+    background: color-mix(in oklab, var(--accent) 55%, transparent);
+    color: var(--foreground);
+  }
+
+  .finance-mobile-nav-link--active {
+    color: var(--primary);
+  }
+
+  .finance-mobile-nav-link--active:hover {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    color: var(--primary);
+  }
+
+  .finance-mobile-nav {
+    bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pwa-install-banner {
+    bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pwa-install-banner--above-nav {
+    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* FAB flutuante — acima da bottom nav mobile + safe area (iPhone) */
+  .app-fab {
+    position: fixed;
+    z-index: 40;
+    right: 1.25rem;
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 768px) {
+    .app-fab {
+      right: 2rem;
+      bottom: 2rem;
+    }
+  }
+
+  /* FAB investimentos — verde escuro (CTA de adicionar) */
+  .app-fab-invest {
+    background: var(--action);
+    color: var(--action-foreground);
+    box-shadow:
+      0 10px 15px -3px color-mix(in oklab, var(--action) 45%, transparent),
+      0 4px 6px -4px color-mix(in oklab, var(--action) 35%, transparent);
+  }
+
+  .app-fab-invest:hover {
+    background: var(--action-hover);
+  }
+
+  /* Botão principal de ação — Salvar, Adicionar, Convidar */
+  .btn-action {
+    border-radius: 0.75rem;
+    background: var(--action);
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: var(--action-foreground);
+    box-shadow: 0 1px 4px color-mix(in oklab, var(--action) 35%, transparent);
+    transition:
+      background-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .btn-action:hover:not(:disabled) {
+    background: var(--action-hover);
+  }
+
+  .btn-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .btn-action:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* Focus padrão de inputs em modais e formulários */
+  .input-field {
+    @apply rounded-lg border border-input bg-background outline-none transition-colors
+           focus:border-ring focus:ring-1 focus:ring-ring;
+  }
+
+  .dialog-panel {
+    @apply flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-black/40;
+    max-height: min(72vh, 520px);
+  }
+
+  .dialog-panel-header {
+    @apply flex shrink-0 items-center justify-between border-b border-border px-4 py-2.5 sm:px-5;
+  }
+
+  .dialog-close-btn {
+    display: grid;
+    height: 2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    color: var(--muted-foreground);
+    background: color-mix(in oklab, var(--muted) 35%, transparent);
+    box-shadow: 0 1px 3px color-mix(in oklab, black 22%, transparent);
+    cursor: pointer;
+  }
+
+  .dialog-close-btn:hover {
+    border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+    background: color-mix(in oklab, var(--accent) 90%, transparent);
+    color: var(--foreground);
+    box-shadow: 0 2px 8px color-mix(in oklab, black 35%, transparent);
+  }
+
+  .team-member-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.875rem 0;
+  }
+
+  .team-member-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.75rem;
+    min-width: 0;
+  }
+
+  .team-member-name {
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .team-member-email {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .team-member-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .team-member-tag {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .btn-cancel {
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--destructive) 38%, var(--border));
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: color-mix(in oklab, var(--destructive) 88%, var(--foreground));
+    background: color-mix(in oklab, var(--destructive) 10%, transparent);
+    cursor: pointer;
+    box-shadow: 0 1px 4px color-mix(in oklab, var(--destructive) 22%, transparent);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .btn-cancel:hover {
+    background: color-mix(in oklab, var(--destructive) 18%, transparent);
+    color: var(--destructive);
+    border-color: color-mix(in oklab, var(--destructive) 55%, var(--border));
+    box-shadow: 0 2px 10px color-mix(in oklab, var(--destructive) 32%, transparent);
+  }
+
+  .btn-cancel:active {
+    transform: scale(0.98);
+  }
+
+  .dialog-panel-body {
+    @apply flex-1 space-y-3 overflow-y-auto px-4 py-3 sm:px-5 sm:py-4;
+  }
+
+  .dialog-panel-footer {
+    @apply shrink-0 border-t border-border px-4 py-2.5 sm:px-5 sm:py-3;
+  }
+
+  /* Campos compactos nos modais de lançamento / investimento */
+  .dialog-form {
+    @apply space-y-3;
+  }
+
+  .dialog-form .grid.gap-2 {
+    gap: 0.25rem;
+  }
+
+  .dialog-form .grid.gap-4 {
+    gap: 0.75rem;
+  }
+
+  .dialog-form label.text-sm.font-medium,
+  .dialog-form .dialog-label {
+    @apply text-xs;
+  }
+
+  .dialog-form input:not([type='file']):not(.sr-only),
+  .dialog-form select,
+  .dialog-form textarea {
+    @apply !rounded-lg !px-2.5 !py-1.5 text-sm;
+  }
+
+  .dialog-form .rounded-xl.bg-muted.p-1 button {
+    @apply rounded-md py-1.5 text-xs;
+  }
+
+  .dialog-form .rounded-xl.bg-muted.p-1 {
+    @apply rounded-lg p-0.5;
+  }
+
+  .dialog-dropzone {
+    @apply flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border
+           px-3 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/40
+           hover:bg-muted/30;
+  }
+
+  .dialog-dropzone.is-dragover {
+    @apply border-primary bg-primary/5;
+  }
+
+  .dialog-dropzone svg {
+    @apply h-4 w-4 shrink-0;
+  }
+
+  .dialog-dropzone-label {
+    @apply min-w-0 flex-1 leading-snug;
+  }
+
+  .dialog-dropzone-label strong {
+    @apply font-medium text-primary;
+  }
+}
